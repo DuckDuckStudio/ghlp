@@ -6,10 +6,7 @@
             "type": "node",
             "request": "launch",
             "runtimeExecutable": "npm",
-            "runtimeArgs": [
-                "run",
-                "build"
-            ],
+            "runtimeArgs": ["run", "build"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         },
@@ -18,10 +15,7 @@
             "type": "node",
             "request": "launch",
             "runtimeExecutable": "npm",
-            "runtimeArgs": [
-                "run",
-                "lint"
-            ],
+            "runtimeArgs": ["run", "lint"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         },
@@ -30,10 +24,7 @@
             "type": "node",
             "request": "launch",
             "runtimeExecutable": "npm",
-            "runtimeArgs": [
-                "run",
-                "serve"
-            ],
+            "runtimeArgs": ["run", "serve"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         }

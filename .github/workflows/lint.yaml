@@ -9,7 +9,7 @@ on:
 permissions: {}
 
 jobs:
-  eslint:
+  lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -27,5 +27,4 @@ jobs:
 
       - name: 运行 lint
         shell: bash
-        run: |-
-          pnpm run lint
+        run: pnpm run lint
