@@ -1,15 +1,14 @@
 {
     "name": "ghlp",
     "description": "显示你在 GitHub 上的代码语言成分。",
-    "author": "鸭鸭「カモ」",
-    "license": "Apache-2.0",
-    "readme": "README.md",
     "bugs": {
         "url": "https://github.com/DuckDuckStudio/ghlp/issues"
     },
+    "license": "Apache-2.0",
+    "author": "鸭鸭「カモ」",
     "repository": {
-        "url": "git+https://github.com/DuckDuckStudio/ghlp.git",
-        "type": "git"
+        "type": "git",
+        "url": "git+https://github.com/DuckDuckStudio/ghlp.git"
     },
     "type": "module",
     "scripts": {
@@ -20,15 +19,15 @@
         "build": "tsc && sass src/styles.scss src/styles.css",
         "serve": "pnpm run build && serve src/"
     },
+    "dependencies": {
+        "chart.js": "^4.6.3"
+    },
     "devDependencies": {
         "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",
         "sass": "^2.3.0",
         "serve": "^14.2.8",
         "typescript": "^6.0.3"
-    },
-    "dependencies": {
-        "chart.js": "^4.6.3"
     },
     "devEngines": {
         "packageManager": {
@@ -37,5 +36,6 @@
             "onFail": "download"
         }
     },
-    "packageManager": "pnpm@12.30.1"
+    "packageManager": "pnpm@12.30.1",
+    "readme": "README.md"
 }

@@ -1,5 +1,5 @@
-import type {Chart as ChartInstance} from "chart.js";
-import languageColors from "./languages.json" with {type: "json"};
+import type { Chart as ChartInstance } from "chart.js";
+import languageColors from "./languages.json" with { type: "json" };
 
 declare const Chart: typeof import("chart.js/auto").default;
 
@@ -38,9 +38,13 @@ function getRateLimitError(response: Response): Error {
     return new Error("API 速率限制已达上限，请稍后再试。");
 }
 
-async function fetchLanguages(username: string, token: string, maxRepos: number | null): Promise<LanguageMap> {
+async function fetchLanguages(
+    username: string,
+    token: string,
+    maxRepos: number | null,
+): Promise<LanguageMap> {
     const apiHeaders: Record<string, string> = {
-        "Accept": "application/vnd.github+json",
+        Accept: "application/vnd.github+json",
         "User-Agent": "ghlp",
     };
     if (token) {
@@ -48,9 +52,9 @@ async function fetchLanguages(username: string, token: string, maxRepos: number 
     }
 
     // 获取仓库 languages_url
-    let reposUrl: string | null = `https://api.github.com/users/${
-        encodeURIComponent(username)
-    }/repos?per_page=100`;
+    let reposUrl: string | null = `https://api.github.com/users/${encodeURIComponent(
+        username,
+    )}/repos?per_page=100`;
     const repos: Array<{ languages_url: string }> = [];
     while (reposUrl) {
         const repoResponse = await fetch(reposUrl, { headers: apiHeaders });
@@ -144,49 +148,47 @@ function render(langMap: LanguageMap, username: string): void {
     // I'm the only one is right.
     // ---- 削除射线 --->
     chart?.destroy();
-    chart = new Chart(
-        document.getElementById("lang-chart") as HTMLCanvasElement, {
-            type: "pie",
-            data: {
-                labels,
-                datasets: [
-                    {
-                        data,
-                        backgroundColor: colors,
-                        borderColor: "#161b22",
-                        borderWidth: 2,
-                    },
-                ],
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => {
-                                const pct = ((ctx.parsed / totalBytes) * 100).toFixed(1);
-                                return ` ${ctx.label}：${pct}%（${ctx.parsed.toLocaleString()} 字节）`;
-                            },
+    chart = new Chart(document.getElementById("lang-chart") as HTMLCanvasElement, {
+        type: "pie",
+        data: {
+            labels,
+            datasets: [
+                {
+                    data,
+                    backgroundColor: colors,
+                    borderColor: "#161b22",
+                    borderWidth: 2,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => {
+                            const pct = ((ctx.parsed / totalBytes) * 100).toFixed(1);
+                            return ` ${ctx.label}：${pct}%（${ctx.parsed.toLocaleString()} 字节）`;
                         },
                     },
                 },
             },
         },
-    );
+    });
 
     titleEl.textContent = `${username} 的语言构成（共 ${totalBytes.toLocaleString()} 字节）`;
-    listEl.innerHTML = entries.map(
-        ([name, bytes]) => {
+    listEl.innerHTML = entries
+        .map(([name, bytes]) => {
             const percent = ((bytes / totalBytes) * 100).toFixed(2);
             return `<li class="lang-item">
         <span class="lang-dot" style="background:${getColor(name)}"></span>
         <span class="lang-name">${name}</span>
         <span class="lang-pct">${percent}%</span>
       </li>`;
-        },
-    ).join("\n");
+        })
+        .join("\n");
 
     resultEl.hidden = false;
 }
@@ -228,7 +230,7 @@ form.addEventListener("submit", async (e) => {
     const maxRepos = limitValue ? Number(limitValue) : null;
     if (!username) return;
     if (
-        (maxRepos !== null) &&
+        maxRepos !== null &&
         (!Number.isInteger(maxRepos) || maxRepos < 1 || maxRepos > Number(repoLimitInput.max))
     ) {
         // 不合理的最大统计仓库数
