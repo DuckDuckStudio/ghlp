@@ -1,13 +1,13 @@
 # 贡献指北
 
-怎么贡献开源项目，这里就不再多说了，网上教程一堆。  
+怎么贡献开源项目，这里就不再多说了，网上教程一堆。
 
 ## 脚本
-- npm run lint  
-在提交前检查代码是否符合 Eslint 规则。
-- npm run build  
+- npm run lint
+在提交前检查代码有没有问题。
+- npm run build
 构建项目。
-- npm run serve   
+- npm run serve
 启动项目。
 
 ## 约定
