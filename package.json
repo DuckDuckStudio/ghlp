@@ -16,8 +16,8 @@
         "lint:fix": "vp lint --fix",
         "fmt": "vp fmt",
         "fmt:check": "vp fmt --check",
-        "build": "tsc && sass src/styles.scss src/styles.css",
-        "serve": "pnpm run build && serve src/",
+        "build": "vp build",
+        "serve": "pnpm run build && serve dist/",
         "prepare": "vp config"
     },
     "dependencies": {

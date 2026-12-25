@@ -2,6 +2,12 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+    root: "src",
+    base: "./",
+    build: {
+        outDir: "../dist",
+        emptyOutDir: true,
+    },
     staged: {
         "*": "vp check --fix",
     },

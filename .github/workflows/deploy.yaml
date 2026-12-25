@@ -6,7 +6,11 @@ on:
       - "main"
     paths:
       - ".github/workflows/deploy.yaml"
-      - "src/"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
+      - "vite.config.ts"
+      - "src/**"
   workflow_dispatch:
 
 # 设置 GITHUB_TOKEN 的权限，以允许部署到 GitHub Page
@@ -34,16 +38,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 设置 pnpm 和 Node.js
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - name: 设置 Vite+
+        uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
         with:
-          runtime: "node@latest"
-          install: true
-          require-lockfile: true
+          node-version: "latest"
 
       - name: 构建项目
         shell: bash
-        run: pnpm run build
+        run: vpr build
 
       - name: 设置页面
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -51,7 +53,7 @@ jobs:
       - name: 上传工件
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: "src/"
+          path: "dist/"
 
       - name: 部署到 GitHub Pages
         id: deployment

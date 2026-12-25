@@ -1,7 +1,6 @@
 import type { Chart as ChartInstance } from "chart.js";
+import Chart from "chart.js/auto";
 import languageColors from "./languages.json" with { type: "json" };
-
-declare const Chart: typeof import("chart.js/auto").default;
 
 const languageColorsByName: Record<string, string> = languageColors;
 
