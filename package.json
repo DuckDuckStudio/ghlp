@@ -12,22 +12,22 @@
     },
     "type": "module",
     "scripts": {
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix",
-        "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check",
+        "lint": "vp lint",
+        "lint:fix": "vp lint --fix",
+        "fmt": "vp fmt",
+        "fmt:check": "vp fmt --check",
         "build": "tsc && sass src/styles.scss src/styles.css",
-        "serve": "pnpm run build && serve src/"
+        "serve": "pnpm run build && serve src/",
+        "prepare": "vp config"
     },
     "dependencies": {
         "chart.js": "^4.6.3"
     },
     "devDependencies": {
-        "oxfmt": "^0.84.0",
-        "oxlint": "^1.99.0",
         "sass": "^2.3.0",
         "serve": "^14.2.8",
-        "typescript": "^7.1.2"
+        "typescript": "^7.1.2",
+        "vite-plus": "catalog:"
     },
     "devEngines": {
         "packageManager": {
