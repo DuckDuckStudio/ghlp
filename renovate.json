@@ -2,5 +2,10 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
         "config:recommended"
-    ]
+    ],
+    "pep723": {
+        "managerFilePatterns": [
+            "scripts/get_lang_color.py"
+        ]
+    }
 }
