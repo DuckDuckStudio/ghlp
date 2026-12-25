@@ -26,4 +26,4 @@ jobs:
           auto_merge: "压缩合并"
           debug: true
           website_path: "src/"
-          location: "src/sitemap.xml"
+          location: "src/public/sitemap.xml"
