@@ -12,3 +12,6 @@ trim_trailing_whitespace = false
 
 [*.{yaml,yml}]
 indent_size = 2
+
+[src/languages.json]
+insert_final_newline = false

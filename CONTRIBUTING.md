@@ -4,12 +4,19 @@
 
 ## 脚本
 
+### package.json
+
 - npm run lint
   在提交前检查代码有没有问题。
 - npm run build
   构建项目。
 - npm run serve
   启动项目。
+
+### scripts
+
+- `scripts/get_lang_color.py <location>`
+  获取语言颜色数据。
 
 ## 约定
 
@@ -37,7 +44,7 @@ TS 代码中的函数都需要填写文档。
 
 ## 注意
 
-[.vscode/launch.json](.vscode/launch.json) 这个文件需要和 [.idea/runConfigurations/*.xml](.idea/runConfigurations) 同步，不要只修改一边。
+[.vscode/launch.json](.vscode/launch.json) 这个文件需要和 [.idea/runConfigurations/\*.xml](.idea/runConfigurations) 同步，不要只修改一边。
 
 在添加或修改 npm 脚本时记得更新文档和前面提到的运行配置。
 
