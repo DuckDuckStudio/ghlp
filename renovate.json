@@ -3,5 +3,19 @@
     "extends": ["config:recommended", "group:vitePlus"],
     "pep723": {
         "managerFilePatterns": ["scripts/get_lang_color.py"]
-    }
+    },
+    "packageRules": [
+        {
+            "matchManagers": ["pep723"],
+            "labels": ["dependencies", "python"]
+        },
+        {
+            "matchManagers": ["github-actions"],
+            "labels": ["dependencies", "github_actions"]
+        },
+        {
+            "matchManagers": ["npm"],
+            "labels": ["dependencies", "javascript"]
+        }
+    ]
 }
